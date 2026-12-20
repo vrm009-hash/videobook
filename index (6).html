@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free AI Video Playbook: remake the clips that sell</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A free playbook for turning viral short videos into ads for your own product, using an AI agent.">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Free AI Video Playbook">
+<meta property="og:description" content="Remake the short videos that bring in customers, with your product. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://videobook.pages.dev/">
+<meta property="og:image" content="https://videobook.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://videobook.pages.dev/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07060d;--panel:rgba(22,18,40,.55);--line:rgba(155,231,255,.18);--text:#ecebff;--mute:#a4a1c2;--violet:#7c5cff;--ice:#9be7ff;--pink:#ff4fa3}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:radial-gradient(1200px 700px at 70% 10%,#1a1240 0%,var(--ink) 60%) fixed;color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;max-width:1180px;margin:0 auto;padding:48px 24px}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em;background:linear-gradient(120deg,#fff 20%,var(--ice) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:20px;color:var(--mute);font-size:1.1rem;line-height:1.6;max-width:46ch}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-bottom:22px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--ice);background:rgba(155,231,255,.06)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+ul.in{list-style:none;margin-top:28px;display:grid;gap:12px;max-width:46ch}
+ul.in li{padding:14px 16px 14px 44px;position:relative;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);line-height:1.4}
+ul.in li:before{content:"";position:absolute;left:16px;top:18px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 0 12px var(--violet)}
+.card{background:var(--panel);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s ease-out}
+.card h2{font-family:Syne,sans-serif;font-size:1.5rem;margin-bottom:6px}
+.card p{color:var(--mute);line-height:1.5;margin-bottom:18px}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);transition:.4s}
+.steps i.on{background:linear-gradient(90deg,var(--violet),var(--ice));box-shadow:0 0 14px var(--violet)}
+.btn{display:block;width:100%;padding:16px 20px;border:0;border-radius:16px;font:700 1rem Manrope,sans-serif;color:#fff;cursor:pointer;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--violet),var(--pink));box-shadow:0 10px 30px rgba(124,92,255,.45);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,79,163,.4)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text);margin-top:10px}
+input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font:500 .95rem Manrope,sans-serif;margin-bottom:10px}
+input:focus,.btn:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.err{color:#ff8fb8;font-size:.88rem;min-height:1.2em;margin-bottom:8px}
+.view{display:none}.view.show{display:block}
+.who{margin-top:18px;font-size:.85rem;color:var(--mute);text-align:center}
+#intro{position:fixed;inset:0;z-index:9;background:var(--ink);display:grid;place-items:center;transition:opacity .7s .2s,visibility 0s .9s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro b{font-family:Syne,sans-serif;font-size:1.3rem;letter-spacing:.02em;color:var(--ice);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.35}}
+@media(max-width:860px){main{grid-template-columns:1fr;padding-top:32px;gap:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="intro"><b>Loading the playbook...</b></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+  <section>
+    <div class="badge"><span class="dot"></span>Free playbook</div>
+    <h1>Remake the videos that already sell.</h1>
+    <p class="sub">Find a short video that worked, then use an AI agent to rebuild it around your own product. Unlock the full guide in two quick steps.</p>
+    <ul class="in">
+      <li>How to pick a video worth copying</li>
+      <li>The AI agent prompts that rebuild it for your product</li>
+      <li>A posting routine you can repeat every day</li>
+    </ul>
+  </section>
+
+  <section class="card" id="card">
+    <div class="steps"><i id="s1" class="on"></i><i id="s2"></i><i id="s3"></i></div>
+
+    <div class="view show" id="v1">
+      <h2>Step 1: Follow for updates</h2>
+      <p>Follow <span id="h1h"></span> on X, then come back to this tab.</p>
+      <a class="btn" id="follow" target="_blank" rel="noopener">Follow on X</a>
+      <button class="btn ghost" id="done1">I followed, continue</button>
+    </div>
+
+    <div class="view" id="v2">
+      <h2>Step 2: Paste the post link</h2>
+      <p>On the X post, tap Share, then Copy link. Paste it here.</p>
+      <input id="link" type="url" inputmode="url" placeholder="https://x.com/username/status/123..." aria-label="X post link">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="paste">Paste link</button>
+      <button class="btn ghost" id="check">Unlock the guide</button>
+    </div>
+
+    <div class="view" id="v3">
+      <h2>Unlocked. Opening the guide...</h2>
+      <p>If nothing opens, use the button below.</p>
+      <a class="btn" id="open" rel="noopener">Open the guide</a>
+      <button class="btn ghost" id="share">Share with a friend</button>
+    </div>
+
+    <div class="who" id="who"></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script defer>
+/* ====== EDIT THESE LINES ====== */
+const HANDLE    = "ALPHAXCART";                  // without @
+const GUIDE_URL = "guide.html"; // where unlocked users go
+const SHARE_TEXT = "Free playbook: remake viral videos for your product with AI";
+/* =============================== */
+
+const $=id=>document.getElementById(id);
+const KEY="pb_unlocked";
+$("h1h").textContent="@"+HANDLE;
+$("who").textContent="Posted by @"+HANDLE;
+$("follow").href="https://x.com/intent/follow?screen_name="+encodeURIComponent(HANDLE);
+$("open").href=GUIDE_URL;
+
+function go(n){
+  ["v1","v2","v3"].forEach((v,i)=>$(v).classList.toggle("show",i===n-1));
+  ["s1","s2","s3"].forEach((s,i)=>$(s).classList.toggle("on",i<n));
+}
+$("done1").onclick=()=>go(2);
+
+const re=/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i;
+function unlock(){
+  const v=$("link").value.trim();
+  if(!re.test(v)){$("err").textContent="That doesn't look like an X post link. It should look like x.com/name/status/123.";return}
+  $("err").textContent="";
+  try{localStorage.setItem(KEY,"1")}catch(e){}
+  go(3);
+  setTimeout(()=>{location.href=GUIDE_URL},2200);
+}
+$("check").onclick=unlock;
+$("link").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+$("paste").onclick=async()=>{
+  try{$("link").value=await navigator.clipboard.readText();unlock()}
+  catch(e){$("err").textContent="Clipboard is blocked. Paste the link into the box, then tap Unlock.";$("link").focus()}
+};
+$("share").onclick=()=>{
+  const u=location.origin+"/";
+  if(navigator.share){navigator.share({title:document.title,text:SHARE_TEXT,url:u}).catch(()=>{})}
+  else window.open("https://x.com/intent/tweet?text="+encodeURIComponent(SHARE_TEXT)+"&url="+encodeURIComponent(u),"_blank");
+};
+/* returning visitors who already unlocked skip straight to the guide button */
+try{if(localStorage.getItem(KEY)==="1")go(3)}catch(e){}
+
+/* ====== 3D scene ====== */
+function hideIntro(){$("intro").classList.add("hide")}
+addEventListener("load",()=>{
+  setTimeout(hideIntro,500);
+  if(typeof THREE==="undefined")return;
+  try{
+    const cv=$("gl"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    r.setPixelRatio(Math.min(devicePixelRatio,2));
+    const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=7;
+    const g=new THREE.Group();sc.add(g);
+    const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.1,.34,220,32),new THREE.MeshStandardMaterial({color:0x7c5cff,metalness:.9,roughness:.18}));
+    const cage=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1),new THREE.MeshBasicMaterial({color:0x9be7ff,wireframe:true,transparent:true,opacity:.22}));
+    g.add(knot,cage);
+    const n=700,p=new Float32Array(n*3);
+    for(let i=0;i<n*3;i++)p[i]=(Math.random()-.5)*18;
+    const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(p,3));
+    const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xff4fa3,size:.03,transparent:true,opacity:.8}));
+    sc.add(pts,new THREE.AmbientLight(0x8877ff,.6));
+    const l1=new THREE.PointLight(0xff4fa3,2.2,30);l1.position.set(4,3,5);
+    const l2=new THREE.PointLight(0x9be7ff,2,30);l2.position.set(-5,-3,4);
+    sc.add(l1,l2);
+    let mx=0,my=0,wide=true;
+    function size(){const w=innerWidth,h=innerHeight;wide=w>860;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+      g.position.set(wide?2.6:0,wide?0:2.1,0);g.scale.setScalar(wide?1:.6);if(!wide)$("card").style.transform=""}
+    addEventListener("resize",size);size();
+    addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+      if(wide)$("card").style.transform="perspective(900px) rotateY("+(mx*-6)+"deg) rotateX("+(my*5)+"deg)"});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!still)requestAnimationFrame(loop)});
+    function loop(t){
+      if(document.hidden)return;
+      t*=.001;
+      knot.rotation.x=t*.4+my;knot.rotation.y=t*.6+mx*1.5;
+      cage.rotation.y=-t*.15;cage.rotation.x=t*.1;pts.rotation.y=t*.02;
+      r.render(sc,cam);
+      if(!still)requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }catch(e){/* no WebGL: page still works without the 3D scene */}
+});
+setTimeout(hideIntro,4000);
+</script>
+</body>
+</html>

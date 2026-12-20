@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Playbook: remake a video that worked, with an AI agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07060d">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1000px 600px at 80% 0,#1a1240,#07060d 60%) fixed;color:#ecebff;font:400 1.05rem/1.7 Manrope,system-ui,sans-serif;padding:40px 20px 80px}
+.w{max-width:720px;margin:0 auto}
+h1{font:800 clamp(2rem,6vw,3.2rem)/1.05 Syne,sans-serif;background:linear-gradient(120deg,#fff 20%,#9be7ff 60%,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+h2{font:700 1.5rem Syne,sans-serif;margin:0 0 10px}
+p,li{color:#c9c6e6}
+.lead{color:#a4a1c2;margin-bottom:28px}
+section{background:rgba(22,18,40,.6);border:1px solid rgba(155,231,255,.18);border-radius:22px;padding:24px;margin-bottom:18px}
+ul,ol{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+pre{white-space:pre-wrap;background:rgba(0,0,0,.4);border:1px solid rgba(155,231,255,.18);border-radius:14px;padding:16px;margin:12px 0;font:500 .92rem/1.6 Manrope,sans-serif;color:#ecebff}
+button,a.b{display:inline-block;padding:12px 18px;border:0;border-radius:12px;font:700 .95rem Manrope,sans-serif;color:#fff;background:linear-gradient(135deg,#7c5cff,#ff4fa3);cursor:pointer;text-decoration:none}
+.note{border-left:3px solid #ff4fa3;padding-left:14px;margin-top:12px;color:#a4a1c2}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Remake a video that worked, with an AI agent</h1>
+<p class="lead">Five steps. Pick a proven video, understand why it worked, then rebuild it around your own product.</p>
+
+<section>
+<h2>Step 1: Pick a video worth copying</h2>
+<ul>
+<li>Search TikTok, Reels or X for videos in your niche from the last 30 days.</li>
+<li>Look for views far above the account's usual numbers. A small account with a big hit beats a big account with a normal one.</li>
+<li>Check the comments. People asking "where do I get this?" mean the video sells.</li>
+<li>Save 5 videos, then work with the best 1 or 2.</li>
+</ul>
+</section>
+
+<section>
+<h2>Step 2: Break down why it worked</h2>
+<p>Watch it three times and write down:</p>
+<ul>
+<li>The hook: what happens in the first 3 seconds.</li>
+<li>The structure: problem, demo, result, call to action.</li>
+<li>The length, the on-screen text, and what the viewer is told to do at the end.</li>
+</ul>
+</section>
+
+<section>
+<h2>Step 3: Give the AI agent the breakdown</h2>
+<p>Paste this into any AI chat, filling in the brackets:</p>
+<pre id="p1">I found a short video that performed well. Here is my breakdown:
+Hook: [first 3 seconds]
+Structure: [problem, demo, result, call to action]
+Length: [seconds]
+
+My product: [what it is, who it is for, the main benefit]
+
+Write 3 new scripts for my product that use the same structure but completely original wording. For each script give: the hook line, a shot-by-shot list, on-screen text, a voiceover, and a call to action.</pre>
+<button onclick="cp('p1',this)">Copy prompt</button>
+</section>
+
+<section>
+<h2>Step 4: Make the video</h2>
+<ul>
+<li>Film the shots with your phone, or screen-record your product.</li>
+<li>Edit in CapCut or a similar app: add captions, a voiceover and music you have the right to use.</li>
+<li>Ask the AI to tighten the script if it runs over 30 seconds.</li>
+</ul>
+<p class="note">Use your own footage and wording. Don't re-upload someone else's video or audio. You are copying the structure, not the content.</p>
+</section>
+
+<section>
+<h2>Step 5: Post and repeat daily</h2>
+<ol>
+<li>Post 1 video a day for 7 days, at the same time each day.</li>
+<li>After each post, note the views, comments and clicks.</li>
+<li>Keep the hook styles that did best, and drop the ones that didn't.</li>
+<li>Use this prompt to improve the next batch:</li>
+</ol>
+<pre id="p2">Here are my last 7 videos and their results: [paste hooks and numbers]. Tell me which hook styles worked best and write 5 new hooks in that style for my product: [product].</pre>
+<button onclick="cp('p2',this)">Copy prompt</button>
+</section>
+
+<p style="text-align:center;margin-top:28px"><a class="b" href="https://x.com/intent/follow?screen_name=ALPHAXCART" target="_blank" rel="noopener">Follow @ALPHAXCART for more</a></p>
+</div>
+<script>
+function cp(id,b){var t=document.getElementById(id).innerText;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById(id));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, now copy"})}
+</script>
+</body>
+</html>
